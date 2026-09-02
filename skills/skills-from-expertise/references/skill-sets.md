@@ -110,18 +110,67 @@ than one mode block:
 - **mutual references with the other entry points**, if there is more than one, see the note
   on the number of routers above.
 
-## A reference has to name the content, not the name
+## A reference without a name doesn't fire
 
-**The cheapest change that makes a set usable when handed out in parts.**
+⚠️ **The typical line that looks like a route and isn't one:** "more on this in the
+neighbouring skill about choosing channels."
 
-| Breaks without the neighbour | Works alone as well |
+**Why it doesn't fire.** Skills sit in the project, but their bodies aren't in the
+assistant's context — only names and descriptions are. The body loads when a description
+matches the request, or when the skill is invoked as a separate action. A mention inside
+running text loads nothing. The model reads a line like that as a boundary — "not my
+job" — and carries on from memory of the subject instead of from the neighbouring skill.
+
+**Two things are missing:**
+
+| What's missing | What that causes |
 |---|---|
-| "Layer-by-layer analysis, see the neighbouring skill" | "Layer-by-layer analysis: start at the top, then each one below until you find the first broken layer. More in the neighbouring skill" |
+| **An address** | "the skill about channels" isn't a name, it can't be invoked — it takes a guess |
+| **A reason to stop** | a descriptive phrase reads as a footnote, not as an instruction |
 
-A user who downloaded one skill gets the substance even without the neighbouring file. A user
-with the whole set gets both the substance and the pointer.
+**How to write it.** The skill's name in backticks plus the neighbour's content:
 
-**The rule:** every reference carries one line about what is there, not only about where to go.
+> deciding where to promote — the skill `choosing-promotion-channels` on matching
+> a channel to the type of demand: covers what each channel is for and hot versus cold
+
+The name gives the address, the description gives the reason to go there. An address
+alone isn't enough — without content it's unclear why to stop. This also settles the
+older concern about handing a set out in parts: a user without the neighbouring skill
+still gets the substance from this same line, not just a direction.
+
+⚠️ **The imperative is set once per skill, not once per reference.** In "How to use
+this," add the line:
+
+> **A reference to a neighbouring skill is an instruction to load it, not a footnote.**
+> A name in backticks is an address in the set: reach a reference like that, load the
+> named skill, and continue from there.
+
+There is no need to rewrite hundreds of phrases into the imperative — the rule covers
+the whole file.
+
+⚠️ **Placement matters as much as wording.** In a "wrong place for this" block, ahead of
+the work itself, a reference lands at the decision point and fires. In the middle of the
+text it reads as a footnote even with an address. Put forks where work genuinely hands
+off at the front.
+
+**Names don't belong in `description`.** The 1024-character limit is spent on triggers
+and word-level routing; addresses live in the body.
+
+**Negative rules:**
+- Don't write "the neighbouring skill," "see the neighbouring skill," "covered nearby"
+  without a name
+- Don't give only a name without the neighbour's content
+- Don't reference a skill that isn't in the set
+- Don't reference yourself
+
+**How to check it — mechanically:**
+1. Every occurrence of "the skill on/about/for" carries a name in backticks
+2. Every name exists as a folder in the set
+3. No self-references
+4. No backticked names inside `description`
+5. A connectivity script matches links by name, not by a synonym dictionary — the
+   dictionary lies: capitalization, wrapped lines, and inflected forms all produce
+   false orphans
 
 ## How to hand them out
 
